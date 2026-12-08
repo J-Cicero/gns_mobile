@@ -82,9 +82,9 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                   </svg>
                 </div>
-                <h4 class="text-sm font-extrabold text-slate-900 dark:text-white mb-1">Carte Étudiante GNS</h4>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Obtenez votre carte pour faciliter vos paiements et accéder à tous les services GNS.</p>
-                <button (click)="requestCard()" [disabled]="isLoadingCard"
+                <h4 class="text-sm font-extrabold text-slate-900 dark:text-white mb-1">Carte Étudiante StudCash</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Carte physique NFC & QR Code.</p>
+                <button (click)="requestCard()" [disabled]="isLoadingCard || isLoadingCardPrice"
                   class="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold rounded-2xl
                          shadow-lg shadow-indigo-500/30 active:scale-95 transition-all
                          disabled:opacity-50 flex items-center justify-center gap-2">
@@ -92,7 +92,9 @@
                   <svg *ngIf="!isLoadingCard" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                   </svg>
-                  <span *ngIf="!isLoadingCard">Demander ma carte &nbsp;&mdash;&nbsp; {{ cardPrice | number:'1.0-0' }} FCFA</span>
+                  <span *ngIf="!isLoadingCard">
+                    Demander ma carte<ng-container *ngIf="cardPrice !== null"> &mdash; {{ cardPrice | number:'1.0-0' }} FCFA</ng-container>
+                  </span>
                   <span *ngIf="isLoadingCard">Envoi en cours...</span>
                 </button>
               </div>

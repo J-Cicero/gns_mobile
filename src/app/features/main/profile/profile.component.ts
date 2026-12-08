@@ -31,7 +31,8 @@ export class ProfileComponent implements OnInit, ViewWillEnter {
   cardStatusLabel: string = '';
   cardStatusSteps: { label: string; done: boolean; active: boolean }[] = [];
 
-  cardPrice: number = 4000;
+  cardPrice: number | null = null;
+  isLoadingCardPrice = true;
 
   constructor(
     private router: Router,
@@ -47,9 +48,15 @@ export class ProfileComponent implements OnInit, ViewWillEnter {
   }
 
   loadCardPrice() {
+    this.isLoadingCardPrice = true;
     this.cardService.getCardPrice().subscribe({
-      next: (price) => this.cardPrice = price || 4000,
-      error: () => this.cardPrice = 4000
+      next: (price) => {
+        this.cardPrice = price;
+        this.isLoadingCardPrice = false;
+      },
+      error: () => {
+        this.isLoadingCardPrice = false;
+      }
     });
   }
 
@@ -132,7 +139,10 @@ export class ProfileComponent implements OnInit, ViewWillEnter {
     this.cardService.demanderCarte(this.profile.trackingId).subscribe({
       next: async (res: any) => {
         this.loadCard();
-        await this.showToast('✅ Demande de carte envoyée ! Les frais ont été débités.', 'success');
+        const priceMsg = this.cardPrice !== null
+          ? `${new Intl.NumberFormat('fr-FR').format(this.cardPrice)} FCFA ont été débités de votre portefeuille.`
+          : 'Les frais ont été débités de votre portefeuille.';
+        await this.showToast(`Demande de carte envoyée ! ${priceMsg}`, 'success');
       },
       error: async (err: any) => {
         this.isLoadingCard = false;
@@ -143,10 +153,13 @@ export class ProfileComponent implements OnInit, ViewWillEnter {
           // Recharger pour afficher la carte existante
           this.loadCard();
         } else if (err.status === 402 || errMsg.toLowerCase().includes('solde') || errMsg.toLowerCase().includes('insuffi')) {
-          await this.showToast(`❌ Solde insuffisant pour la demande de carte (${this.cardPrice} FCFA requis).`, 'danger');
+          const requiredText = this.cardPrice !== null
+            ? ` (${new Intl.NumberFormat('fr-FR').format(this.cardPrice)} FCFA requis)`
+            : '';
+          await this.showToast(`Solde insuffisant pour la demande de carte${requiredText}.`, 'danger');
         } else {
           this.cardErrorMessage = errMsg || "Erreur lors de la demande de carte.";
-          await this.showToast(`❌ ${this.cardErrorMessage}`, 'danger');
+          await this.showToast(this.cardErrorMessage, 'danger');
         }
       }
     });
@@ -158,7 +171,7 @@ export class ProfileComponent implements OnInit, ViewWillEnter {
       duration: 3500,
       color,
       position: 'top',
-      buttons: [{ icon: 'close', role: 'cancel' }]
+      buttons: [{ text: 'OK', role: 'cancel' }]
     });
     await toast.present();
   }
