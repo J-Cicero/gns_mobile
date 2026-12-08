@@ -55,6 +55,7 @@ export class ProfileComponent implements OnInit, ViewWillEnter {
 
   ionViewWillEnter() {
     this.loadProfile();
+    this.loadCardPrice();
   }
 
   loadProfile() {
