@@ -12,7 +12,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const token = localStorage.getItem('access_token');
 
   let clonedRequest = req;
-  if (token) {
+  if (token && !req.url.includes('/users/login')) {
     clonedRequest = req.clone({
       setHeaders: {
         Authorization: `Bearer ${token}`
