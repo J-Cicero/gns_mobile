@@ -2,8 +2,8 @@
 
 :root {
   /** 1. Bleu GNS (Boutons et accents) **/
-  --ion-color-primary: #3b82f6;
-  --ion-color-primary-rgb: 59,130,246;
+  --ion-color-primary: #2563eb;
+  --ion-color-primary-rgb: 37,99,235;
   --ion-color-primary-contrast: #ffffff;
   
   /** 2. Vert GNS/UL (Succès) **/
@@ -16,12 +16,12 @@
   --ion-color-danger-rgb: 239,68,68;
   --ion-color-danger-contrast: #ffffff;
 
-  /** 4. Fonds et Textes (Mode Clair par défaut) **/
-  --ion-background-color: #f8fafc;       
-  --ion-item-background: #ffffff;        
-  --ion-text-color: #0f172a;             
-  --ion-text-color-step-150: #64748b;    
-  --ion-border-color: #e2e8f0;           
+  /** 4. Fonds et Textes (Mode Clair Blanc Dominant par défaut) **/
+  --ion-background-color: #ffffff;
+  --ion-item-background: #ffffff;
+  --ion-text-color: #0f172a;
+  --ion-text-color-step-150: #64748b;
+  --ion-border-color: #e2e8f0;
 }
 
 
